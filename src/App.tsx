@@ -269,44 +269,44 @@ export default function App() {
   const totalSystemScore = players.reduce((sum, p) => sum + p.score, 0);
 
   return (
-    <div className="min-h-screen p-4 md:p-8 max-w-5xl mx-auto space-y-8">
-      <header className="text-center space-y-2 py-4">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight drop-shadow-lg" style={{ fontFamily: "'Russo One', sans-serif" }}>
+    <div className="min-h-screen p-3 sm:p-4 md:p-8 max-w-5xl mx-auto space-y-4 sm:space-y-8">
+      <header className="text-center space-y-1 py-2 sm:py-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-lg" style={{ fontFamily: "'Russo One', sans-serif" }}>
           DUACARDS
         </h1>
-        <p className="text-white/80 font-medium" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>Tính điểm Xì Dách</p>
+        <p className="text-white/80 font-medium text-sm sm:text-base" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>Tính điểm Xì Dách</p>
       </header>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-4 sm:gap-8">
         {/* Section 1: Tính điểm ván hiện tại */}
-        <section className="glass-panel p-6 min-h-[400px] flex flex-col">
+        <section className="glass-panel p-4 sm:p-6 min-h-[300px] sm:min-h-[400px] flex flex-col">
           <div className="flex items-center gap-2 mb-6">
             <Calculator className="w-6 h-6" />
             <h2 className="text-xl font-semibold">Ván Hiện Tại</h2>
           </div>
 
           {!dealerId ? (
-            <div className="flex-1 flex items-center justify-center text-white/50 text-center p-8 bg-black/10 rounded-xl border border-white/5">
+            <div className="flex-1 flex items-center justify-center text-white/50 text-center p-4 sm:p-8 bg-black/10 rounded-xl border border-white/5 text-sm sm:text-base">
               Hãy thêm người chơi và chọn một Nhà Cái để bắt đầu tính điểm.
             </div>
           ) : players.length < 2 ? (
-            <div className="flex-1 flex items-center justify-center text-white/50 text-center p-8 bg-black/10 rounded-xl border border-white/5">
+            <div className="flex-1 flex items-center justify-center text-white/50 text-center p-4 sm:p-8 bg-black/10 rounded-xl border border-white/5 text-sm sm:text-base">
               Cần ít nhất 2 người chơi.
             </div>
           ) : (
             <div className="flex-1 flex flex-col">
-              <div className="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar mb-6">
+              <div className="space-y-3 sm:space-y-4 flex-1 overflow-y-auto pr-1 sm:pr-2 custom-scrollbar mb-4 sm:mb-6">
                 {players.filter(p => p.id !== dealerId).map(player => (
-                  <div key={player.id} className="glass-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span className="font-medium text-lg truncate max-w-[150px]">{player.name}</span>
-                    <div className="flex items-center gap-2">
+                  <div key={player.id} className="glass-item flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4">
+                    <span className="font-medium text-base sm:text-lg truncate max-w-[150px]">{player.name}</span>
+                    <div className="flex items-center gap-1.5 sm:gap-2 justify-center">
                       <button
                         onClick={() => modifyScore(player.id, -5)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-red-400/20 text-red-200 hover:bg-red-400/40 transition-colors font-bold"
+                        className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-red-400/20 text-red-200 hover:bg-red-400/40 transition-colors font-bold text-sm sm:text-base"
                       >-5</button>
                       <button
                         onClick={() => modifyScore(player.id, -1)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-red-400/10 text-red-200 hover:bg-red-400/30 transition-colors font-bold"
+                        className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-red-400/10 text-red-200 hover:bg-red-400/30 transition-colors font-bold text-sm sm:text-base"
                       >-1</button>
                       <input
                         type="text"
@@ -314,31 +314,31 @@ export default function App() {
                         value={roundInputs[player.id] || ''}
                         onChange={(e) => handleScoreChange(player.id, e.target.value)}
                         placeholder="0"
-                        className="glass-input w-20 text-center text-xl font-bold px-2"
+                        className="glass-input w-16 sm:w-20 text-center text-lg sm:text-xl font-bold px-1 sm:px-2"
                       />
                       <button
                         onClick={() => modifyScore(player.id, 1)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-green-400/10 text-green-200 hover:bg-green-400/30 transition-colors font-bold"
+                        className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-green-400/10 text-green-200 hover:bg-green-400/30 transition-colors font-bold text-sm sm:text-base"
                       >+1</button>
                       <button
                         onClick={() => modifyScore(player.id, 5)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-green-400/20 text-green-200 hover:bg-green-400/40 transition-colors font-bold"
+                        className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-green-400/20 text-green-200 hover:bg-green-400/40 transition-colors font-bold text-sm sm:text-base"
                       >+5</button>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-6 border-t border-white/10 mt-auto">
-                <div className="flex flex-col sm:flex-row justify-between items-center mb-4 text-sm text-white/70 gap-2 text-center sm:text-left">
+              <div className="pt-4 sm:pt-6 border-t border-white/10 mt-auto">
+                <div className="flex flex-col sm:flex-row justify-between items-center mb-3 sm:mb-4 text-xs sm:text-sm text-white/70 gap-1.5 sm:gap-2 text-center sm:text-left">
                   <span>* Nhập số điểm thắng/thua của người chơi.</span>
-                  <span className="bg-white/10 px-3 py-1 rounded-full">Nhà cái sẽ tự động được tính.</span>
+                  <span className="bg-white/10 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">Nhà cái sẽ tự động được tính.</span>
                 </div>
                 <button
                   onClick={applyScores}
-                  className="w-full glass-button bg-gradient-to-r from-green-400/40 to-emerald-500/40 hover:from-green-400/50 hover:to-emerald-500/50 py-4 text-lg shadow-[0_0_20px_rgba(52,211,153,0.3)] border-green-400/30"
+                  className="w-full glass-button bg-gradient-to-r from-green-400/40 to-emerald-500/40 hover:from-green-400/50 hover:to-emerald-500/50 py-3 sm:py-4 text-base sm:text-lg shadow-[0_0_20px_rgba(52,211,153,0.3)] border-green-400/30"
                 >
-                  <Check className="w-6 h-6" /> Chốt Sổ Ván Này
+                  <Check className="w-5 h-5 sm:w-6 sm:h-6" /> Chốt Sổ Ván Này
                 </button>
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function App() {
         </section>
 
         {/* Section 2: Quản lý người chơi & Bảng điểm */}
-        <section className="glass-panel p-6">
+        <section className="glass-panel p-4 sm:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="w-6 h-6" />
             <h2 className="text-xl font-semibold">Người Chơi</h2>
@@ -410,7 +410,7 @@ export default function App() {
         </section>
 
         {/* Section 3: Lịch Sử Biến Động */}
-        <section className="glass-panel p-6 flex flex-col">
+        <section className="glass-panel p-4 sm:p-6 flex flex-col">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <RotateCcw className="w-6 h-6" />
@@ -464,7 +464,7 @@ export default function App() {
         </section>
       </div>
 
-      <footer className="text-center py-6 text-white/30 text-sm" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
+      <footer className="text-center py-4 sm:py-6 text-white/30 text-xs sm:text-sm" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
         © 2026 DuaCards. Made by Huyy Đầu Dứa :D
       </footer>
     </div>

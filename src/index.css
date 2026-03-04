@@ -11,13 +11,21 @@ body {
 }
 
 @keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .glass-panel {
-  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl;
+  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(31, 38, 135, 0.37)] rounded-2xl;
 }
 
 .glass-button {
@@ -29,7 +37,16 @@ body {
 }
 
 .glass-item {
-  @apply bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-4 transition-all duration-300;
+  @apply bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 sm:p-4 transition-all duration-300;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+/* Prevent pull-to-refresh interfering with swipe gestures */
+.swipeable-container {
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Custom Scrollbar for Glass UI */
