@@ -282,7 +282,7 @@ export default function App() {
         <section className="glass-panel p-6 min-h-[400px] flex flex-col">
           <div className="flex items-center gap-2 mb-6">
             <Calculator className="w-6 h-6" />
-            <h2 className="text-2xl font-semibold">Ván Hiện Tại</h2>
+            <h2 className="text-xl font-semibold">Ván Hiện Tại</h2>
           </div>
 
           {!dealerId ? (
@@ -349,7 +349,7 @@ export default function App() {
         <section className="glass-panel p-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="w-6 h-6" />
-            <h2 className="text-2xl font-semibold">Người Chơi</h2>
+            <h2 className="text-xl font-semibold">Người Chơi</h2>
           </div>
 
           <form onSubmit={addPlayer} className="flex gap-2 mb-6">
@@ -414,7 +414,7 @@ export default function App() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <RotateCcw className="w-6 h-6" />
-              <h2 className="text-2xl font-semibold">Lịch Sử Biến Động</h2>
+              <h2 className="text-xl font-semibold">Lịch Sử Biến Động</h2>
             </div>
             <button onClick={resetGame} className="glass-button text-xs py-1 px-2 hover:bg-red-500/20 hover:text-red-200" title="Làm mới tất cả">
               Xóa hết
