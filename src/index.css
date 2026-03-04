@@ -25,7 +25,8 @@ body {
 }
 
 .glass-panel {
-  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl;
+  @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
 }
 
 .glass-button {
