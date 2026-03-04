@@ -37,16 +37,7 @@ body {
 }
 
 .glass-item {
-  @apply bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 sm:p-4 transition-all duration-300;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: pan-y;
-}
-
-/* Prevent pull-to-refresh interfering with swipe gestures */
-.swipeable-container {
-  touch-action: pan-y pinch-zoom;
-  -webkit-overflow-scrolling: touch;
+  @apply bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-4 transition-all duration-300;
 }
 
 /* Custom Scrollbar for Glass UI */
