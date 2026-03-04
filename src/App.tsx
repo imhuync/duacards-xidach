@@ -269,17 +269,17 @@ export default function App() {
   const totalSystemScore = players.reduce((sum, p) => sum + p.score, 0);
 
   return (
-    <div className="min-h-screen p-4 md:p-8 max-w-5xl mx-auto space-y-8">
-      <header className="text-center space-y-2 py-4">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight drop-shadow-lg" style={{ fontFamily: "'Russo One', sans-serif" }}>
+    <div className="min-h-screen p-3 md:p-8 max-w-5xl mx-auto space-y-6 md:space-y-8">
+      <header className="text-center space-y-1 md:space-y-2 py-4">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight drop-shadow-lg" style={{ fontFamily: "'Russo One', sans-serif" }}>
           DUACARDS
         </h1>
-        <p className="text-white/80 font-medium" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>Tính điểm Xì Dách</p>
+        <p className="text-white/80 text-sm md:text-base font-medium" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>Tính điểm Xì Dách</p>
       </header>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 md:gap-8">
         {/* Section 1: Tính điểm ván hiện tại */}
-        <section className="glass-panel p-6 min-h-[400px] flex flex-col">
+        <section className="glass-panel p-4 md:p-6 min-h-[400px] flex flex-col">
           <div className="flex items-center gap-2 mb-6">
             <Calculator className="w-6 h-6" />
             <h2 className="text-xl font-semibold">Ván Hiện Tại</h2>
@@ -295,18 +295,18 @@ export default function App() {
             </div>
           ) : (
             <div className="flex-1 flex flex-col">
-              <div className="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar mb-6">
+              <div className="space-y-3 flex-1 overflow-y-auto pr-2 custom-scrollbar mb-6">
                 {players.filter(p => p.id !== dealerId).map(player => (
-                  <div key={player.id} className="glass-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span className="font-medium text-lg truncate max-w-[150px]">{player.name}</span>
-                    <div className="flex items-center gap-2">
+                  <div key={player.id} className="glass-item p-3 md:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4">
+                    <span className="font-semibold text-base md:text-lg truncate max-w-[150px]">{player.name}</span>
+                    <div className="flex items-center justify-between sm:justify-end gap-2">
                       <button
                         onClick={() => modifyScore(player.id, -5)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-red-400/20 text-red-200 hover:bg-red-400/40 transition-colors font-bold"
+                        className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-red-400/20 text-red-200 hover:bg-red-400/40 transition-colors font-bold text-xs md:text-sm"
                       >-5</button>
                       <button
                         onClick={() => modifyScore(player.id, -1)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-red-400/10 text-red-200 hover:bg-red-400/30 transition-colors font-bold"
+                        className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-red-400/10 text-red-200 hover:bg-red-400/30 transition-colors font-bold text-xs md:text-sm"
                       >-1</button>
                       <input
                         type="text"
@@ -314,15 +314,15 @@ export default function App() {
                         value={roundInputs[player.id] || ''}
                         onChange={(e) => handleScoreChange(player.id, e.target.value)}
                         placeholder="0"
-                        className="glass-input w-20 text-center text-xl font-bold px-2"
+                        className="glass-input w-14 md:w-20 text-center text-lg md:text-xl font-bold px-1 md:px-2"
                       />
                       <button
                         onClick={() => modifyScore(player.id, 1)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-green-400/10 text-green-200 hover:bg-green-400/30 transition-colors font-bold"
+                        className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-green-400/10 text-green-200 hover:bg-green-400/30 transition-colors font-bold text-xs md:text-sm"
                       >+1</button>
                       <button
                         onClick={() => modifyScore(player.id, 5)}
-                        className="w-10 h-10 flex items-center justify-center rounded-full bg-green-400/20 text-green-200 hover:bg-green-400/40 transition-colors font-bold"
+                        className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-green-400/20 text-green-200 hover:bg-green-400/40 transition-colors font-bold text-xs md:text-sm"
                       >+5</button>
                     </div>
                   </div>
@@ -346,7 +346,7 @@ export default function App() {
         </section>
 
         {/* Section 2: Quản lý người chơi & Bảng điểm */}
-        <section className="glass-panel p-6">
+        <section className="glass-panel p-4 md:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="w-6 h-6" />
             <h2 className="text-xl font-semibold">Người Chơi</h2>
@@ -358,44 +358,44 @@ export default function App() {
               value={newPlayerName}
               onChange={(e) => setNewPlayerName(e.target.value)}
               placeholder="Tên người chơi..."
-              className="glass-input flex-1"
+              className="glass-input flex-1 text-sm md:text-base"
               maxLength={20}
             />
-            <button type="submit" className="glass-button bg-white/20 hover:bg-white/30" disabled={!newPlayerName.trim()}>
+            <button type="submit" className="glass-button bg-white/20 hover:bg-white/30 p-2 md:px-4" disabled={!newPlayerName.trim()}>
               <Plus className="w-5 h-5" />
             </button>
           </form>
 
           <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
             {players.length === 0 ? (
-              <p className="text-center text-white/50 py-4">Chưa có người chơi nào</p>
+              <p className="text-center text-white/50 py-4 text-sm">Chưa có người chơi nào</p>
             ) : (
               players.map(player => (
                 <div key={player.id}>
                   <SwipeablePlayerItem onDelete={() => removePlayer(player.id)}>
-                    <div className="glass-item flex items-center justify-between">
-                      <div className="flex items-center gap-3">
+                    <div className="glass-item p-3 md:p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-2 md:gap-3">
                         <button
                           onClick={() => handleSetDealer(player.id)}
-                          className={`p-2 rounded-full transition-all ${dealerId === player.id
+                          className={`p-1.5 md:p-2 rounded-full transition-all ${dealerId === player.id
                             ? 'bg-yellow-400/30 text-yellow-200 shadow-[0_0_15px_rgba(250,204,21,0.5)]'
                             : 'bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/80'
                             }`}
                           title="Đặt làm Nhà Cái"
                         >
-                          <Crown className="w-5 h-5" />
+                          <Crown className="w-4 h-4 md:w-5 md:h-5" />
                         </button>
-                        <p className="font-semibold text-lg flex items-center gap-2">
+                        <p className="font-semibold text-base md:text-lg flex items-center gap-2 truncate max-w-[120px] md:max-w-none">
                           {player.name}
                           {dealerId === player.id && (
-                            <span className="text-xs font-medium bg-yellow-400/20 text-yellow-200 px-2 py-0.5 rounded-full border border-yellow-400/30">
+                            <span className="text-[10px] md:text-xs font-medium bg-yellow-400/20 text-yellow-200 px-2 py-0.5 rounded-full border border-yellow-400/30 shrink-0">
                               Nhà Cái
                             </span>
                           )}
                         </p>
                       </div>
 
-                      <div className={`px-3 py-1 rounded-lg border font-bold text-center min-w-[60px] ${player.score > 0 ? 'bg-green-400/10 border-green-400/30 text-green-300' :
+                      <div className={`px-2 md:px-3 py-1 rounded-lg border font-bold text-center min-w-[50px] md:min-w-[60px] text-sm md:text-base ${player.score > 0 ? 'bg-green-400/10 border-green-400/30 text-green-300' :
                         player.score < 0 ? 'bg-red-400/10 border-red-400/30 text-red-300' :
                           'bg-white/5 border-white/10 text-white/60'
                         }`}>
@@ -410,7 +410,7 @@ export default function App() {
         </section>
 
         {/* Section 3: Lịch Sử Biến Động */}
-        <section className="glass-panel p-6 flex flex-col">
+        <section className="glass-panel p-4 md:p-6 flex flex-col">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <RotateCcw className="w-6 h-6" />
